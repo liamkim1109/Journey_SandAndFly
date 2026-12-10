@@ -47,10 +47,14 @@
 
 ---
 
-## 4. 보고서용 핵심 코드 캡처
+## 4. 구현 실행 화면 및 핵심 코드 캡처
 
-`Docs/CodeCaptures/` 폴더에 보고서 `코드 설명 1-1 ~ 3-2`에 대응하는 구문 강조 코드 이미지가 포함되어 있습니다.
+### 제작할 기능 1~3 실제 실행 화면 (`Docs/FeatureCaptures/`)
+- `Docs/FeatureCaptures/제작할기능_1_스카프비행.png` — 스카프 확장(Lv.3) 및 공중 활강·발광 시각화
+- `Docs/FeatureCaptures/제작할기능_2_울음소리파동.png` — 울음소리 구형 파동·수평 공명 링 및 주변 천 공명
+- `Docs/FeatureCaptures/제작할기능_3_천공명_다리개방.png` — 3개 룬 점등 및 옵저버 기반 협곡 천 다리 개방
 
+### 핵심 코드 캡처 (`Docs/CodeCaptures/`)
 - `Docs/CodeCaptures/코드설명_1-1_ScarfEnergy.png`
 - `Docs/CodeCaptures/코드설명_1-2_JourneyFlightController.png`
 - `Docs/CodeCaptures/코드설명_2-1_ChirpEmitter.png`
