@@ -44,6 +44,9 @@ namespace JourneyReverse
         private Vector3 _smoothedPivot;
         private bool _cursorLockedMode;
 
+        /// <summary>자동 스크린샷 촬영 시 카메라 자동 추적을 잠시 중단합니다.</summary>
+        public bool ExternalCameraOverride { get; set; }
+
         private void Awake()
         {
             _camera = GetComponent<UnityEngine.Camera>();
@@ -101,7 +104,7 @@ namespace JourneyReverse
 
         private void LateUpdate()
         {
-            if (target == null)
+            if (ExternalCameraOverride || target == null)
             {
                 return;
             }

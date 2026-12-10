@@ -53,6 +53,8 @@ namespace JourneyReverse
         private bool _isJumpHeld;
         private bool _jumpPressedThisFrame;
         private bool _isFlying;
+        private bool _captureOverrideActive;
+        private Vector3 _captureOverrideVelocity;
 
         private Vector3 _spawnPosition;
         private Quaternion _spawnRotation;
@@ -115,12 +117,35 @@ namespace JourneyReverse
 
         private void Update()
         {
+            if (_captureOverrideActive)
+            {
+                _horizontalVelocity = new Vector3(_captureOverrideVelocity.x, 0f, _captureOverrideVelocity.z);
+                _verticalVelocity = _captureOverrideVelocity.y;
+                if (_horizontalVelocity.sqrMagnitude > 0.01f)
+                {
+                    transform.rotation = Quaternion.LookRotation(_horizontalVelocity.normalized, Vector3.up);
+                }
+                _controller.Move(_captureOverrideVelocity * Time.deltaTime);
+                UpdateVisualTilt();
+                return;
+            }
+
             HandleResetInput();
             ReadInput();
             UpdateGroundState();
             UpdateMovementAndFlight();
             ApplyCharacterMotion();
             UpdateVisualTilt();
+        }
+
+        /// <summary>
+        /// 자동 스크린샷 촬영 시 비행 자세와 이동을 일시 제어합니다.
+        /// </summary>
+        public void SetCaptureMotionOverride(bool enabled, bool flyingState, Vector3 velocity)
+        {
+            _captureOverrideActive = enabled;
+            _isFlying = enabled && flyingState;
+            _captureOverrideVelocity = velocity;
         }
 
         /// <summary>

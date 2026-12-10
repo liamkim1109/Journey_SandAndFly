@@ -20,6 +20,7 @@ namespace JourneyReverse
         [SerializeField] private bool showHud = true;
 
         private InputAction _toggleHudAction;
+        private InputAction _screenshotAction;
         private Texture2D _whiteTex;
         private GUIStyle _titleStyle;
         private GUIStyle _bodyStyle;
@@ -33,22 +34,28 @@ namespace JourneyReverse
         {
             _toggleHudAction = new InputAction("ToggleHUD", InputActionType.Button);
             _toggleHudAction.AddBinding("<Keyboard>/h");
+
+            _screenshotAction = new InputAction("ManualScreenshot", InputActionType.Button);
+            _screenshotAction.AddBinding("<Keyboard>/f12");
         }
 
         private void OnEnable()
         {
             _toggleHudAction?.Enable();
+            _screenshotAction?.Enable();
         }
 
         private void OnDisable()
         {
             _toggleHudAction?.Disable();
+            _screenshotAction?.Disable();
             UnsubscribeEvents();
         }
 
         private void OnDestroy()
         {
             _toggleHudAction?.Dispose();
+            _screenshotAction?.Dispose();
             if (_whiteTex != null)
             {
                 Destroy(_whiteTex);
@@ -68,10 +75,26 @@ namespace JourneyReverse
                 showHud = !showHud;
             }
 
+            if (_screenshotAction != null && _screenshotAction.WasPressedThisFrame())
+            {
+                CaptureManualScreenshot();
+            }
+
             if (_toastTimer > 0f)
             {
                 _toastTimer = Mathf.Max(0f, _toastTimer - Time.deltaTime);
             }
+        }
+
+        private void CaptureManualScreenshot()
+        {
+            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "..", "Docs", "FeatureCaptures"));
+            System.IO.Directory.CreateDirectory(dir);
+            string fileName = $"ManualShot_{System.DateTime.Now:HHmmss}.png";
+            string fullPath = System.IO.Path.Combine(dir, fileName);
+            ScreenCapture.CaptureScreenshot(fullPath, 2);
+            ShowToast($"스크린샷 저장됨: Docs/FeatureCaptures/{fileName}");
+            Debug.Log($"[Journey] 수동 스크린샷 저장: {fullPath}");
         }
 
         private void AutoResolveReferences()
@@ -318,7 +341,7 @@ namespace JourneyReverse
             DrawRect(rect, new Color(0.10f, 0.06f, 0.04f, 0.62f));
             GUI.Label(
                 new Rect(rect.x + 12f, rect.y + 6f, rect.width - 24f, 22f),
-                "WASD 이동  |  Space(유지) 점프·비행  |  E / 좌클릭(길게 누른 뒤 뗌) 울음소리  |  우클릭·Tab 시점  |  R 리셋  |  H HUD 숨김",
+                "WASD 이동  |  Space(유지) 점프·비행  |  E / 좌클릭 울음소리  |  우클릭·Tab 시점  |  R 리셋  |  H HUD  |  F12 캡처",
                 _smallStyle
             );
         }

@@ -130,6 +130,17 @@ namespace JourneyReverse
         }
 
         /// <summary>
+        /// 에디터 자동 캡처나 연출 스크립트에서 지정 차징 비율(0~1)로 울음소리 파동을 즉시 발신합니다.
+        /// </summary>
+        public void TriggerProgrammaticChirp(float normalizedCharge)
+        {
+            chargeTime = maxChargeTime * Mathf.Clamp01(normalizedCharge);
+            _cooldownTimer = 0f;
+            EmitChirpWave();
+            ResetChargingState();
+        }
+
+        /// <summary>
         /// 에디터 씬 생성기에서 이펙트 프리팹과 오라 비주얼을 연결합니다.
         /// </summary>
         public void ConfigureVisuals(Transform origin, ChirpWaveEffect prefab, Transform aura)
